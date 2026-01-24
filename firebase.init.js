@@ -6,12 +6,12 @@ import { getAuth } from "firebase/auth";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: import.meta.env.VITE_apiKey,
-  authDomain: import.meta.env.VITE_authDomain,
-  projectId: import.meta.env.VITE_projectId,
-  storageBucket: import.meta.env.VITE_storageBucket,
-  messagingSenderId: import.meta.env.VITE_messagingSenderId,
-  appId: import.meta.env.VITE_appId,
+  apiKey: "AIzaSyBmXGtpLjZHA8rYY7bqfry9tDH3SOJKTm0",
+  authDomain: "movie-master-51428.firebaseapp.com",
+  projectId: "movie-master-51428",
+  storageBucket: "movie-master-51428.firebasestorage.app",
+  messagingSenderId: "566302393518",
+  appId: "1:566302393518:web:44d7cefefe20da894d993f",
 };
 
 // Initialize Firebase

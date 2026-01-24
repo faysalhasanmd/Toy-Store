@@ -13,8 +13,15 @@ import TryNowForm from "../Home/TryNow";
 import TryNow from "../Home/TryNow";
 import Loading from "../../Loading/Loading";
 import PrivateRoute from "../PrivateRoute/PrivateRoute";
-import MyOrders from "../MyOrder/MyOrder";
 import Error from "../Error/Error";
+import AllMovie from "../Navbar/component/AllMovie";
+import AddMovie from "../Navbar/component/AddMovie";
+import MovieDetails from "../Navbar/component/MovieDetails";
+import RecentlyAdd from "../Home/RecentlyAdd";
+import MyCollection from "../Navbar/component/MyCollection";
+import EditMovie from "../Navbar/component/EditMovie";
+import MovieUpdateSuccess from "../Navbar/component/MovieUpdateSuccess";
+import GenreMovies from "../Home/GenreMovies";
 
 export const router = createBrowserRouter([
   {
@@ -24,7 +31,8 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <Home></Home>,
-        loader: () => fetch("/data.json"),
+        loader: () =>
+          fetch("http://localhost:3000/movie").then((res) => res.json()),
       },
       {
         path: "/footer",
@@ -38,7 +46,60 @@ export const router = createBrowserRouter([
       {
         path: "/popular-card",
         element: <PopularCard></PopularCard>,
+        loader: () =>
+          fetch("http://localhost:3000/movie?minRating=9").then((res) =>
+            res.json(),
+          ),
+      },
+      {
+        path: "/recent-movies",
+        element: <RecentlyAdd></RecentlyAdd>,
+        loader: () =>
+          fetch("http://localhost:3000/movie/recent").then((res) => res.json()),
+      },
+      // routes.jsx
+      {
+        path: "/movie/my-collection",
+        element: <MyCollection />,
+      },
+      {
+        path: "/genre/:genre",
+        element: <GenreMovies />,
+      },
+
+      {
+        path: "/all-movie",
+        element: <AllMovie></AllMovie>,
+        loader: () =>
+          fetch("http://localhost:3000/movie").then((res) => res.json()),
+      },
+      {
+        path: "/my-collection",
+        element: <MyCollection></MyCollection>,
         loader: () => fetch("/data.json").then((res) => res.json()),
+      },
+      {
+        path: "/edit-movie/:id",
+        element: <EditMovie />,
+        loader: ({ params }) =>
+          fetch(`http://localhost:3000/movie/${params.id}`),
+      },
+      {
+        path: "/movie-updated/:id",
+        element: <MovieUpdateSuccess />,
+      },
+
+      {
+        path: "/add-movie",
+        element: <AddMovie></AddMovie>,
+      },
+      {
+        path: "/movie-details/:id",
+        element: <MovieDetails></MovieDetails>,
+        loader: ({ params }) =>
+          fetch(`http://localhost:3000/movie/${params.id}`).then((res) =>
+            res.json(),
+          ),
       },
     ],
   },
@@ -69,14 +130,6 @@ export const router = createBrowserRouter([
     element: (
       <PrivateRoute>
         <MyProfile></MyProfile>
-      </PrivateRoute>
-    ),
-  },
-  {
-    path: "/my-orders",
-    element: (
-      <PrivateRoute>
-        <MyOrders />
       </PrivateRoute>
     ),
   },

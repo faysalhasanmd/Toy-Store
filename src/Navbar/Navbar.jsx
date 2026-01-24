@@ -53,18 +53,34 @@ const Navbar = () => {
             </li>
             <li>
               <NavLink
-                to="/my-profile"
+                to="/all-movie"
                 className={({ isActive }) => (isActive ? activeClass : "")}
               >
-                My Profile
+                All Movie
               </NavLink>
             </li>
             <li>
               <NavLink
-                to="/my-orders"
+                to="/my-collection"
                 className={({ isActive }) => (isActive ? activeClass : "")}
               >
-                My Orders
+                My Collection
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/add-movie"
+                className={({ isActive }) => (isActive ? activeClass : "")}
+              >
+                Add Movie
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                to="/my-profile"
+                className={({ isActive }) => (isActive ? activeClass : "")}
+              >
+                My Profile
               </NavLink>
             </li>
           </ul>
@@ -90,18 +106,34 @@ const Navbar = () => {
           </li>
           <li>
             <NavLink
-              to="/my-profile"
+              to="/all-movie"
               className={({ isActive }) => (isActive ? activeClass : "")}
             >
-              My Profile
+              All Movie
             </NavLink>
           </li>
           <li>
             <NavLink
-              to="/my-orders"
+              to="/my-collection"
               className={({ isActive }) => (isActive ? activeClass : "")}
             >
-              My Orders
+              My Collection
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              to="/add-movie"
+              className={({ isActive }) => (isActive ? activeClass : "")}
+            >
+              Add Movie
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
+              to="/my-profile"
+              className={({ isActive }) => (isActive ? activeClass : "")}
+            >
+              My Profile
             </NavLink>
           </li>
         </ul>
